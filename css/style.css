@@ -1,0 +1,678 @@
+@charset "utf-8";
+@import url('https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&family=Mrs+Saint+Delafield&display=swap');
+@import url(./var.css);
+@font-face {
+    font-family: "Royalty Free";
+    src: url(../webfonts/Royalty\ Free.otf);
+}
+
+/*------- 頁首 -------*/
+#navbar {
+    display: flex;
+    z-index: 999;
+    justify-content: space-between;
+    padding: 20px;
+
+    position: fixed;
+    /* position預設w:hug，改掉原本block寬度w:fill */
+    width: 100%;
+
+    /* 巢狀結構 可以不用另開 "#navbar .logo {}"而直接寫在父層下 */
+    & .logo {
+        width: 65px;
+    }
+    & ul {
+        display: flex;
+    }
+
+    & .topbar {
+        & .hamburger {
+            display: none;
+        }
+        /* 平板以下 */
+        @media (max-width:1024px) {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            & .hamburger {
+                display: block;
+                /* button預設樣式修改 */
+                background-color: transparent;
+                border: none;
+                margin-bottom: var(--space-sm);
+    
+                &.is-active {
+                    & .bar:nth-child(1) {
+                        transform: rotate(45deg) translateY(6px) translateX(5px);
+                    }
+                    & .bar:nth-child(2) {
+                        opacity: 0;
+                    }
+                    & .bar:nth-child(3) {
+                        transform: rotate(-45deg) translateY(-6px) translateX(5px);
+                    }
+                }
+    
+                & .bar {
+                    display: block;
+                    width: 24px;
+                    height: 3px;
+                    background-color: var(--dark);
+                    margin: 5px auto;
+                }
+            }
+        }
+
+        & .navigation {
+            /* 平版 */
+            @media (max-width: 1024px) {
+                display: none;
+                flex-direction: column;
+                border-radius: var(--radius-small);
+                /* 玻璃擬態效果 */
+                background-color: rgba(255, 255, 255, .4);
+                /* 超過的數字可以保證半圓(膠囊型) */
+                border: 2px solid rgba(255, 255, 255, .2);
+                /* filter: drop-shadow(-15px 15px 10px #000); */
+                box-shadow: 2px 2px 5px rgba(0, 0, 0, .2),
+                            inset -1px -1px 1px rgba(255, 255, 255, .3);
+                /* 背景濾鏡：模糊 */
+                backdrop-filter: blur(5px);
+
+                animation: hide 1s both;
+
+                /* &.show {
+                    animation: show 1s both;
+                } */
+            }
+            & .icon {
+                display: flex;
+                justify-content: flex-end;
+
+                @media (max-width:1024px) {
+                    padding-bottom: var(--space-md);
+                    order: 1;
+                }
+
+                & a {
+                    width: 35px;
+                    height: 35px;
+                    margin: 0 10px;
+                    /* all <= 任何改變的時候(預設) */
+                    transition: all 0.35s ease;
+                }
+                & .icon-fb {
+                    background-image: url(../images/icon-fb.svg);
+                    &:hover {
+                        background-image: url(../images/icon-fb-hover.svg);
+                    }
+                }
+                & .icon-ig {
+                    background-image: url(../images/icon-ig.svg);
+                    &:hover {
+                        background-image: url(../images/icon-ig-hover.svg);
+                    }
+                }
+                & .icon-line {
+                    background-image: url(../images/icon-line.svg);
+                    &:hover {
+                        background-image: url(../images/icon-line-hover.svg);
+                    }
+                }
+            }
+            & .menu {
+                padding: 0px 10px;
+                margin-top: 10px;
+
+                /* 桌機版 */
+                @media (min-width: 1025px) {
+                    /* 玻璃擬態效果 */
+                    background-color: rgba(255, 255, 255, .4);
+                    /* 超過的數字可以保證半圓(膠囊型) */
+                    border: 2px solid rgba(255, 255, 255, .2);
+                    /* filter: drop-shadow(-15px 15px 10px #000); */
+                    box-shadow: 2px 2px 5px rgba(0, 0, 0, .2),
+                                inset -1px -1px 1px rgba(255, 255, 255, .3);
+                    /* 背景濾鏡：模糊 */
+                    backdrop-filter: blur(5px);
+                    border-radius: 99px;
+                }
+                
+                /* 平板 */
+                @media (max-width: 1024px) {
+                    flex-direction: column;
+                }
+
+                & a {
+                    margin: 10px;
+                    /* 保留底線容器空位，用透明 */
+                    border-bottom: 3px transparent solid;
+                    border-top: 3px transparent solid;
+                    transition: 0.15s;
+                
+                    &:hover {
+                        color: var(--black);
+                        border-bottom: 3px var(--black) solid;
+                    }
+                }
+            }
+        }
+        @media (max-width: 1024px) {
+            & .show {
+                animation: show 1s both;
+                display: flex;
+            }
+        }
+    }
+    
+}
+
+@keyframes show {
+    form { opacity: 0;}
+    to {opacity: 1;}
+}
+@keyframes hide {
+    form { opacity: 1;}
+    to {opacity: 0;}
+}
+
+/* -----共用----- */
+section {
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column; /* 主軸：垂直 */
+    justify-content: center; /* 主軸(垂直)置中 */
+    align-items: center; /* 副軸(水平)置中 */
+    height: 100vh; /* vh <= 視窗高 */
+    gap: 30px;
+}
+
+.title {
+    /* margin-bottom: 20px; */
+    & h2, & h3 {
+        text-align: center;
+    }
+    & h2 {
+        position: relative;
+        font-size: 2rem;
+        /* font-family: "Mrs Saint Delafield", cursive; */
+        font-family: "Royalty Free";
+        padding-bottom: 5px;
+        border-bottom: #000 1px solid;
+        &::before {
+            content: "";
+            position: absolute;
+            top: 4px;
+            left: -6px;
+            width: 10px;
+            height: 10px;
+            background-color: var(--black);
+            border-radius: 99px;
+        }
+        &::after {
+            content: "";
+            position: absolute;
+            bottom: 10px;
+            width: 14px;
+            height: 14px;
+            background-color: var(--black);
+            border-radius: 99px;
+        }
+    }
+    & h3 {
+        font-size: 1.3rem;
+        font-family: "LXGW WenKai TC", cursive;
+    }
+}
+/* 標題 */
+.title-item {
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+.list-box {
+    display: flex;
+    width: 80%;
+    max-width: 1200px;
+    gap: 30px;
+}
+.list-box .item {
+    flex: 1;
+    border: 1px solid var(--secondary-3);
+    border-radius: 20px;
+    overflow: hidden;
+}
+/* 按鈕 */
+.btn-more {
+    background-color: var(--secondary-4);
+    color: var(--light);
+    padding: 10px 20px;
+    border-radius: 99px;
+    transition: .45s; /* 轉場寫在本體 */
+}
+.btn-more:hover {
+    background-color: var(--secondary-3);
+}
+#gotop {
+    z-index: 2;
+    display: none;
+    position: fixed;
+    right: 20px;
+    bottom: 80px;
+    width: 50px;
+    height: 50px;
+    border-radius: var(--radius-full);
+    /* <button>預設值 */
+    border: none;
+    background-color: var(--secondary-4);
+    cursor: pointer;
+}
+
+
+/* 最新消息   */
+#news {
+    background-color: var(--bg-1);
+}
+#news a:hover figure {
+    filter: brightness(70%);
+}
+#news a:hover .content {
+    background-color: var(--light);
+}
+#news figure {
+    height: 30vh;
+    transition: .45s;
+}
+#news img {
+    object-fit: cover;
+    height: 100%;
+    /* w100%在reset */
+}
+#news .content {
+    padding: 15px 20px;
+    transition: .45s;
+}
+#news p {
+    /* text-align: justify; 齊行 */
+
+    /* 多行省略 */
+    overflow: hidden; /* 超過p隱藏 */
+    text-overflow: ellipsis; /* 文字超過範圍變省略號 */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+/* 平板 */
+@media (max-width: 1024px) {
+    #news .item:last-child {
+        display: none;
+    }
+}
+/* 手機 */
+@media (max-width: 640px) {
+    #news .item:nth-child(n+2) {/* 第二個以後 */
+        display: none;
+    }
+}
+
+/* 服務項目 */
+#service {
+    background-color: var(--bg-2);
+}
+#service .item {
+    height: 55vh;
+    display: flex;
+    align-items: flex-end;
+    background-size: cover;/* 自動縮放 */
+    /* 寫法：background-position: x y (y預設為center可省略); */
+    background-position: center;
+}
+#service .item:nth-child(1) { background-image: url(../images/pt_svc1.jpg);}
+#service .item:nth-child(2) { background-image: url(../images/pt_svc2.jpg);}
+#service .item:nth-child(3) { background-image: url(../images/pt_svc3.jpg);}
+#service .item:nth-child(4) { background-image: url(../images/pt_svc4.jpg);}
+#service a {
+    width: 100%;/* 用父層容器限制下層(子層)<p>寬度 */
+    background-color: rgba(0, 0, 0, .6);
+    color: var(--light);
+    padding: 10px 15px;
+    transition: .45s
+    
+    
+    ;
+}
+#service a:hover {
+    filter: invert(100%);/* 負片效果 反轉顏色 */
+}
+#service p {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 平板 */
+@media (max-width: 1024px) {
+    #service .list-box {
+        flex-direction: column;
+        height: 70vh;
+
+        & .item:last-child {
+            display: none;
+        }
+    }
+}
+/* 手機 */
+@media (max-width: 640px) {
+    #service .list-box .item:nth-child(n+3) {
+        display: none;
+    }
+}
+
+/* 相關影片 */
+#video {
+    background-image: url(../images/bg-fidex.jpg);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;/* 固定背景 */
+
+    /* 平板 */
+    @media (max-width: 1024px) {
+        height: auto;
+        padding: 100px 0;
+    }
+}
+.planter {
+    height: 60vh;
+
+    @media (max-width:1024px) {
+        width: 80%;
+        height: auto;
+    }
+}
+
+/* 關於我們 */
+#about {
+    position: relative;
+    background-color: rgba(219, 189, 189, 0.8);
+}
+#about > div {/* > : 指定下一層 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: rgba(255, 255, 255, .7);
+
+    width: 60%;
+    height: 100%;
+    padding: 50px;
+    z-index: 1;
+
+    /* 平板 */
+    @media (max-width: 1024px) {
+        width: 80%;
+    }
+
+    /* 手機 */
+    @media (max-width: 640px) {
+        width: 90%;
+        padding: 50px 20px;
+    }
+}
+#about .content {
+    overflow: scroll;
+}
+#about .content::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+    background-color: transparent;
+}
+#about .content::-webkit-scrollbar-button {
+    width: 10px;
+    height: 10px;
+}
+/* 卷軸軌道 */
+#about .content::-webkit-scrollbar-track {
+    background-color: var(--secondary-2);
+    border-radius: 99px;
+}
+#about h1 {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 50px 0 30px;
+}
+.video-flower {
+    position: absolute;
+    /* z-index: -1; */
+    object-fit: cover;/* 須設定寬高 */
+    width: 100%;
+    height: 100%;
+    opacity: .3;
+}
+
+/* ------聯絡我們------- */
+#contact {
+    position: relative;
+    overflow: clip;  /* 溢位剪裁 */
+    background-color: var(--bg-1);
+
+    & .content {
+        width: 70%;
+        display: flex;
+
+        & .address {
+            flex: 1;  /* 父元素要先設定寬度 */
+
+            & h1 {
+                font-size: 1.2rem;
+                margin-bottom: 14px;
+            }
+            & address {
+                margin-bottom: 10px;
+                
+                & p {
+                    font-size: .85rem;
+                }
+            }
+            & iframe {
+                width: 400px;
+                height: 300px;       
+            }
+            /* 平板 */
+            @media (max-width: 1024px) {
+                & iframe {
+                    width: 250px;
+                    height: 300px;       
+                }
+            }
+        }
+        & form {
+            flex: 1;
+            & > * {/* 指定下面第一層所有元素 */
+                display: block;
+            }
+            & label {
+                margin-top: 10px;
+                margin-bottom: 4px;
+            }
+            & input, textarea {
+                width: 100%;
+                border: 1px solid var(--secondary-3);
+                font-size: 1rem;
+                padding: 4px;
+                color: var(--secondary-4);
+                border-radius: 4px;
+
+                &:focus {
+                    outline: 1px solid var(--secondary-4);/* focus用的是外邊框 */
+                    border: 1px solid var(--secondary-4);
+                }
+
+                &::placeholder {
+                    color: var(--gray);
+                }
+            }
+        }   
+    }
+
+    & .flower-r {
+        position: absolute;
+        left: -160px;
+        bottom: -100px;
+        transform: scale(70%) rotate(-35deg) rotateX(180deg);
+    }
+
+    & .flower-w {
+        position: absolute;
+        right: -70px;
+        top: -20px;
+        transform: scale(70%) rotate(-30deg);
+    }
+
+    @media (max-width: 640px) {
+        height: auto;
+        padding: 80px 0;
+        & figure {
+            display: none;
+        }
+        & .content {
+            flex-direction: column;
+        }
+    }
+
+}
+
+/* 主要按鈕樣式 */
+.btn-main {
+    /* position: relative; */
+    /* outline: none;
+    text-decoration: none; */
+    border-radius: 99px;
+    display: flex!important;/* important強制使權重最重，不得已才用 */
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;/* 游標指標 */
+    text-transform: uppercase;/* 強制大寫 */
+    height: 60px;
+    width: 210px;
+    /*opacity: 1; 透明度 */
+    background-color: #ffffff;
+    border: 1px solid var(--secondary-3);
+
+    margin: 20px auto 0;
+    transition: 0.5s;
+}
+.btn-main span {
+    color: var(--secondary-3);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.7rem;
+    padding-left: 0.7rem;/* 平衡letter-spacing在每個字後面加的字距，讓字回到中間 */
+}
+.btn-main:hover {
+    animation: rotate 0.7s ease-in-out both;
+    background-color: var(--secondary-1);
+    transform: rotate(3deg);/* 無效語法，因為both 跟keyrames重疊屬性不套用 */
+}
+.btn-main:hover span {
+    animation: storm 0.7s ease-in-out both;
+    animation-delay: 0.06s; 
+}
+  
+@keyframes rotate {
+    0% {
+      transform: rotate(0deg) /* translate3d(0, 0, 0) */;
+    }
+    25% {
+      transform: rotate(3deg) /* translate3d(0, 0, 0) */;
+    }
+    50% {
+      transform: rotate(-3deg) /* translate3d(0, 0, 0) */;
+    }
+    75% {
+      transform: rotate(1deg) /* translate3d(0, 0, 0) */;
+    }
+    100% {
+      transform: rotate(0deg) /* translate3d(0, 0, 0) */;
+    }
+}
+@keyframes storm {
+    0% {
+      transform: translate3d(0, 0, 0) /* translateZ(0) */;
+    }
+    25% {
+      transform: translate3d(4px, 0, 0) /* translateZ(0) */;
+    }
+    50% {
+      transform: translate3d(-3px, 0, 0) /* translateZ(0) */;
+    }
+    75% {
+      transform: translate3d(2px, 0, 0) /* translateZ(0) */;
+    }
+    100% {
+      transform: translate3d(0, 0, 0) /* translateZ(0) */;
+    }
+}
+
+/* -------頁尾------- */
+footer {
+    background-color: var(--secondary-3);
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+
+    & h2 {
+        font-size: 1.2rem;
+
+        & span {
+            font-size: 1rem;
+            font-family: "Royalty Free";
+            padding-left: 0.5rem;
+        }
+    }
+    /* nav下面第一層ul */
+    & nav > ul {
+        display: flex;
+
+        & > li {
+            margin: 0 1rem;
+        }
+    }
+
+    & small {
+        align-self: flex-end
+    }
+
+    /* @media (max-width: 640px) {
+        flex-direction: column;
+
+        & nav {
+            display: none;
+        }
+    } */
+}
+
+/* 手機 */
+@media (max-width: 640px) {
+    footer {
+        flex-direction: column;
+        & nav {
+            display: none;
+        }
+        & small {
+            align-self: flex-start;
+        }
+    }
+}
+
+
+
+
+
+/* 平板 */
+@media (max-width: 1024px) {
+    
+}
+/* 手機 */
+@media (max-width: 640px) {
+    
+}
